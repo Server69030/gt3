@@ -1,0 +1,25 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
+
+:root {
+  --text: #1a1a1a;
+  --muted: #666;
+  --red: #d63a1a;
+  --green: #2e7d32;
+  --light: #f2f2f2;
+  --line: #dddddd;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+a { color: var(--red); }
+.btn {
+  display: inline-block; padding: 14px 22px; border-radius: 8px; border: 2px solid var(--text);
+  background: var(--text); color: #fff; font: inherit; font-weight: 600; text-decoration: none;
+  cursor: pointer;
+}
+.btn.secondary { background: #fff; color: var(--text); }
+.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
