@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GT3-Quiz</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    main { max-width: 560px; margin: 0 auto; padding: 28px 20px 40px; min-height: 100vh; display: flex; flex-direction: column; }
+    header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+    header strong { font-size: 22px; }
+    #step { color: var(--muted); font-size: 15px; }
+    .bar { height: 6px; background: var(--light); border-radius: 3px; overflow: hidden; margin-bottom: 28px; }
+    .bar div { height: 100%; width: 0; background: var(--red); transition: width .3s; }
+    h1 { font-size: 26px; line-height: 1.3; margin: 0 0 22px; }
+    .answers { display: grid; gap: 12px; }
+    .answer {
+      width: 100%; text-align: left; padding: 18px 18px; font: inherit; font-size: 18px; color: var(--text);
+      background: #fff; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; display: flex; gap: 12px; align-items: center;
+    }
+    .answer .l { font-weight: 800; width: 1.4em; flex: none; }
+    .answer:hover:not(:disabled) { border-color: #999; }
+    .answer:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+    .answer.right { border-color: var(--green); background: #e8f5e9; }
+    .answer.wrong { border-color: var(--red); background: #fdecea; }
+    .answer:disabled { cursor: default; }
+    #feedback { margin-top: 20px; font-size: 17px; line-height: 1.5; min-height: 3em; }
+    #feedback b.ok { color: var(--green); } #feedback b.no { color: var(--red); }
+    #next { margin-top: auto; width: 100%; font-size: 18px; visibility: hidden; }
+    .result { text-align: center; margin-top: 30px; }
+    .big { font-size: 84px; font-weight: 800; margin: 10px 0; }
+    .result p { font-size: 19px; line-height: 1.5; }
+    .result .btn { margin-top: 18px; }
+  </style>
+</head>
+<body>
+<main>
+  <header><strong>GT3-Quiz</strong><span id="step"></span></header>
+  <div class="bar"><div id="bar"></div></div>
+  <div id="app" aria-live="polite"></div>
+  <button class="btn" id="next">Weiter</button>
+</main>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "Wofür steht BoP?",
+    a: ["Box of Power", "Balance of Performance", "Best of Porsche"],
+    right: 1,
+    why: "Mit der Balance of Performance werden die Autos angeglichen – schnelle Autos bekommen z. B. mehr Gewicht oder weniger Leistung."
+  },
+  {
+    q: "Was bedeutet die blaue Flagge?",
+    a: ["Rennabbruch", "Schnelleres Auto vorbeilassen", "Letzte Runde"],
+    right: 1,
+    why: "Blau heißt: Ein schnelleres Auto kommt von hinten – Platz machen! Rot wäre der Rennabbruch."
+  },
+  {
+    q: "Wie viel PS hat ein GT3-Auto ungefähr?",
+    a: ["ca. 150–200 PS", "ca. 500–600 PS", "über 1.000 PS"],
+    right: 1,
+    why: "Ein GT3-Auto hat etwa 500–600 PS und wiegt nur rund 1.200–1.300 kg."
+  }
+];
+
+const app = document.getElementById("app"), nextBtn = document.getElementById("next");
+let i = 0, score = 0;
+
+function show() {
+  const Q = QUESTIONS[i];
+  document.getElementById("step").textContent = `Frage ${i + 1} von ${QUESTIONS.length}`;
+  document.getElementById("bar").style.width = (i / QUESTIONS.length * 100) + "%";
+  app.innerHTML = `<h1>${Q.q}</h1><div class="answers">${
+    Q.a.map((t, j) => `<button class="answer" data-j="${j}"><span class="l">${"ABC"[j]}</span>${t}</button>`).join("")
+  }</div><div id="feedback"></div>`;
+  nextBtn.style.visibility = "hidden";
+  app.querySelectorAll(".answer").forEach(b => b.onclick = () => pick(+b.dataset.j));
+}
+
+function pick(j) {
+  const Q = QUESTIONS[i], btns = app.querySelectorAll(".answer");
+  btns.forEach(b => b.disabled = true);
+  btns[Q.right].classList.add("right");
+  const ok = j === Q.right;
+  if (ok) score++; else btns[j].classList.add("wrong");
+  document.getElementById("feedback").innerHTML =
+    (ok ? `<b class="ok">Richtig!</b> ` : `<b class="no">Leider falsch.</b> `) + Q.why;
+  nextBtn.textContent = i < QUESTIONS.length - 1 ? "Nächste Frage" : "Ergebnis anzeigen";
+  nextBtn.style.visibility = "visible";
+  nextBtn.focus();
+}
+
+function result() {
+  document.getElementById("step").textContent = "Fertig";
+  document.getElementById("bar").style.width = "100%";
+  const msg = score === 3 ? "Perfekt! Du bist bereit für die Rennstrecke. 🏁"
+            : score === 2 ? "Stark! Fast alles richtig."
+            : score === 1 ? "Ein guter Anfang – hör beim nächsten Mal genau hin!"
+            : "Das war wohl ein Fehlstart. Versuch es nochmal!";
+  app.innerHTML = `<div class="result"><p>Du hast</p><div class="big">${score} / ${QUESTIONS.length}</div>
+    <p>richtig beantwortet.<br>${msg}</p><button class="btn secondary" id="again">Nochmal spielen</button></div>`;
+  nextBtn.style.visibility = "hidden";
+  document.getElementById("again").onclick = () => { i = 0; score = 0; show(); };
+}
+
+nextBtn.onclick = () => { i++; i < QUESTIONS.length ? show() : result(); };
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GT3 – Rennsport mit Straßenautos</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    main { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
+    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+    .hero img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
+    h1 { font-size: 64px; margin: 0; line-height: 1; }
+    .sub { color: var(--red); font-size: 22px; margin: 10px 0 6px; }
+    .meta { color: var(--muted); margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hint { margin-top: 40px; color: var(--muted); font-size: 14px; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 20px; }
+    kbd { border: 1px solid #ccc; border-radius: 4px; padding: 1px 6px; font-size: 13px; background: #fafafa; }
+    @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } h1 { font-size: 48px; } .hero img { order: -1; } }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="hero">
+      <div>
+        <h1>GT3</h1>
+        <p class="sub">Rennsport mit Straßenautos</p>
+        <p class="meta">Sport · Klasse 10 · Theorie-Projekt<br>Kevin &amp; Felix</p>
+        <div class="actions">
+          <a class="btn" href="quiz.html">Zum Quiz</a>
+          <a class="btn secondary" href="praesentation.html">Präsentation</a>
+        </div>
+      </div>
+      <img src="assets/img/titel-porsche.jpg" alt="Porsche GT3 auf der Rennstrecke">
+    </div>
+    <div class="hint">
+      <strong>Präsentieren:</strong> Präsentation öffnen, <kbd>F</kbd> für Vollbild,
+      weiter mit <kbd>→</kbd>, <kbd>Leertaste</kbd> oder Klick, zurück mit <kbd>←</kbd>.
+      <kbd>R</kbd> öffnet die Referentenansicht mit Sprechtext in einem zweiten Fenster (für den Laptop, während der Beamer die Folien zeigt).
+    </div>
+  </main>
+</body>
+</html>
