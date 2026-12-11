@@ -4,39 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GT3 – Rennsport mit Straßenautos</title>
+  <meta name="theme-color" content="#0f1115">
   <link rel="stylesheet" href="assets/style.css">
   <style>
-    main { max-width: 860px; margin: 0 auto; padding: 48px 24px; }
-    .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
-    .hero img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
-    h1 { font-size: 64px; margin: 0; line-height: 1; }
-    .sub { color: var(--red); font-size: 22px; margin: 10px 0 6px; }
-    .meta { color: var(--muted); margin: 0 0 28px; }
+    .hero {
+      position: relative; min-height: 88vh; display: flex; align-items: flex-end;
+      background: url("assets/img/titel-porsche.jpg") center 40% / cover no-repeat;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(15,17,21,.25) 0%, rgba(15,17,21,.55) 45%, var(--carbon) 100%);
+    }
+    .hero-inner { position: relative; width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
+    .tag { display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+           background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.25); padding: 7px 12px; border-radius: 999px; }
+    h1 { font-size: clamp(88px, 18vw, 200px); font-weight: 900; line-height: .9; margin: 18px 0 6px; letter-spacing: -4px; }
+    h1 span { color: var(--red); }
+    .sub { font-size: clamp(20px, 3vw, 28px); font-weight: 500; margin: 0 0 32px; color: #e8eaee; }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hint { margin-top: 40px; color: var(--muted); font-size: 14px; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 20px; }
-    kbd { border: 1px solid #ccc; border-radius: 4px; padding: 1px 6px; font-size: 13px; background: #fafafa; }
-    @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } h1 { font-size: 48px; } .hero img { order: -1; } }
+
+    main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 32px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 56px; }
+    .stat { background: var(--carbon-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .stat b { display: block; font-size: clamp(30px, 5vw, 44px); font-weight: 900; }
+    .stat span { color: var(--muted); font-size: 15px; }
+
+    h2 { font-size: 28px; margin: 0 0 18px; }
+    .howto { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; align-items: start; }
+    .keys { background: var(--carbon-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 24px; }
+    .keys div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .keys div:last-child { border-bottom: 0; }
+    .keys span { color: var(--muted); }
+    kbd { font: 700 14px Inter, Arial, sans-serif; background: var(--carbon-3); border: 1px solid #3a404b; border-bottom-width: 3px;
+          border-radius: 6px; padding: 3px 9px; color: #fff; white-space: nowrap; }
+    .tip { color: var(--muted); line-height: 1.6; font-size: 16px; margin: 0; }
+    .tip strong { color: #fff; }
+
+    footer { margin-top: 56px; }
+    footer p { max-width: 1080px; margin: 0 auto; padding: 22px 24px 32px; color: var(--muted); font-size: 14px;
+               display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 720px) {
+      .hero { min-height: 82vh; }
+      .stats { grid-template-columns: 1fr; }
+      .howto { grid-template-columns: 1fr; }
+      .actions .btn { flex: 1 1 100%; }
+    }
   </style>
 </head>
 <body>
+  <header class="hero">
+    <div class="hero-inner">
+      <span class="tag">Sport · Klasse 10 · Theorie-Projekt</span>
+      <h1>GT<span>3</span></h1>
+      <p class="sub">Rennsport mit Straßenautos – von Kevin &amp; Felix</p>
+      <div class="actions">
+        <a class="btn" href="quiz.html">Quiz starten 🏁</a>
+        <a class="btn ghost" href="praesentation.html">Präsentation ansehen</a>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <div class="hero">
+    <section class="stats" aria-label="GT3 in Zahlen">
+      <div class="stat"><b>500–600</b><span>PS Leistung</span></div>
+      <div class="stat"><b>~1.250 kg</b><span>Gewicht</span></div>
+      <div class="stat"><b>seit 2006</b><span>GT3-Rennen</span></div>
+    </section>
+
+    <section class="howto">
       <div>
-        <h1>GT3</h1>
-        <p class="sub">Rennsport mit Straßenautos</p>
-        <p class="meta">Sport · Klasse 10 · Theorie-Projekt<br>Kevin &amp; Felix</p>
-        <div class="actions">
-          <a class="btn" href="quiz.html">Zum Quiz</a>
-          <a class="btn secondary" href="praesentation.html">Präsentation</a>
+        <h2>Präsentieren</h2>
+        <div class="keys">
+          <div><span>Weiter</span><span><kbd>→</kbd> <kbd>Leertaste</kbd> oder Klick</span></div>
+          <div><span>Zurück</span><kbd>←</kbd></div>
+          <div><span>Vollbild</span><kbd>F</kbd></div>
+          <div><span>Referentenansicht</span><kbd>R</kbd></div>
+          <div><span>Sprechtext über der Folie</span><kbd>N</kbd></div>
         </div>
       </div>
-      <img src="assets/img/titel-porsche.jpg" alt="Porsche GT3 auf der Rennstrecke">
-    </div>
-    <div class="hint">
-      <strong>Präsentieren:</strong> Präsentation öffnen, <kbd>F</kbd> für Vollbild,
-      weiter mit <kbd>→</kbd>, <kbd>Leertaste</kbd> oder Klick, zurück mit <kbd>←</kbd>.
-      <kbd>R</kbd> öffnet die Referentenansicht mit Sprechtext in einem zweiten Fenster (für den Laptop, während der Beamer die Folien zeigt).
-    </div>
+      <div>
+        <h2>Quiz</h2>
+        <p class="tip">Drei Fragen zum Vortrag. <strong>Alle drei richtig?</strong> Dann wartet eine
+          <strong>Bonusrunde</strong> mit drei schwereren Fragen auf dich.</p>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="checker" aria-hidden="true"></div>
+    <p><span>Kevin &amp; Felix · Sport Klasse 10</span><span>Quellen: SRO, FIA, Motorsport.com, Autosport</span></p>
+  </footer>
 </body>
 </html>

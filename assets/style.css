@@ -1,25 +1,46 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap");
 
 :root {
+  --carbon: #0f1115;
+  --carbon-2: #181b21;
+  --carbon-3: #23272f;
+  --white: #ffffff;
+  --muted: #a3a9b3;
+  --red: #e63b19;
+  --red-dark: #c22f10;
+  --green: #22a95b;
   --text: #1a1a1a;
-  --muted: #666;
-  --red: #d63a1a;
-  --green: #2e7d32;
-  --light: #f2f2f2;
-  --line: #dddddd;
+  --line: #2e333c;
+  --radius: 12px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
   font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  color: var(--text);
-  background: #fff;
+  color: var(--white);
+  background: var(--carbon);
+  -webkit-font-smoothing: antialiased;
 }
-a { color: var(--red); }
+a { color: inherit; }
+
 .btn {
-  display: inline-block; padding: 14px 22px; border-radius: 8px; border: 2px solid var(--text);
-  background: var(--text); color: #fff; font: inherit; font-weight: 600; text-decoration: none;
-  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 26px; border-radius: 999px; border: 2px solid var(--red);
+  background: var(--red); color: #fff; font: inherit; font-weight: 700; font-size: 17px;
+  text-decoration: none; cursor: pointer; transition: background .15s, transform .15s, border-color .15s;
 }
-.btn.secondary { background: #fff; color: var(--text); }
-.btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-1px); }
+.btn.ghost { background: transparent; border-color: rgba(255,255,255,.55); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Zielflaggen-Muster */
+.checker {
+  height: 16px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%),
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}

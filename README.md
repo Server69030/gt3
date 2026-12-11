@@ -26,4 +26,4 @@ Sport-Präsentation (Klasse 10) von Kevin & Felix – mit Präsentationsmodus un
 
 Tipp: Laptop am Beamer auf **„Erweitern“** stellen. Die Präsentation auf dem Beamer-Bildschirm im Vollbild zeigen, die Referentenansicht auf dem Laptop. Beide Fenster blättern automatisch mit.
 
-Auf Folie 12 erscheint automatisch ein QR-Code zum Quiz (braucht Internet).
+Das Quiz erreicht man über die Startseite (Knopf „Quiz starten“). Wer alle 3 Fragen richtig hat, bekommt eine Bonusrunde mit 3 weiteren Fragen.
