@@ -5,7 +5,54 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GT3 – Rennsport mit Straßenautos</title>
   <meta name="theme-color" content="#0f1115">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap">
+  <style>
+
+:root {
+  --carbon: #0f1115;
+  --carbon-2: #181b21;
+  --carbon-3: #23272f;
+  --white: #ffffff;
+  --muted: #a3a9b3;
+  --red: #e63b19;
+  --red-dark: #c22f10;
+  --green: #22a95b;
+  --text: #1a1a1a;
+  --line: #2e333c;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--white);
+  background: var(--carbon);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 16px 26px; border-radius: 999px; border: 2px solid var(--red);
+  background: var(--red); color: #fff; font: inherit; font-weight: 700; font-size: 17px;
+  text-decoration: none; cursor: pointer; transition: background .15s, transform .15s, border-color .15s;
+}
+.btn:hover { background: var(--red-dark); border-color: var(--red-dark); transform: translateY(-1px); }
+.btn.ghost { background: transparent; border-color: rgba(255,255,255,.55); }
+.btn.ghost:hover { background: rgba(255,255,255,.1); border-color: #fff; }
+.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Zielflaggen-Muster */
+.checker {
+  height: 16px;
+  background-color: #fff;
+  background-image:
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%),
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+  </style>
   <style>
     .hero {
       position: relative; min-height: 88vh; display: flex; align-items: flex-end;
@@ -50,6 +97,12 @@
       .howto { grid-template-columns: 1fr; }
       .actions .btn { flex: 1 1 100%; }
     }
+
+    .handout { display: grid; grid-template-columns: 180px 1fr; gap: 28px; align-items: center; margin-top: 56px;
+               background: var(--carbon-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .handout img { width: 100%; display: block; border-radius: 4px; background: #fff; }
+    .handout .actions { margin-top: 18px; }
+    @media (max-width: 720px) { .handout { grid-template-columns: 1fr; } .handout img { max-width: 220px; } }
   </style>
 </head>
 <body>
@@ -89,11 +142,42 @@
           <strong>Bonusrunde</strong> mit drei schwereren Fragen auf dich.</p>
       </div>
     </section>
+
+    <section class="handout" aria-labelledby="handout-titel">
+      <a href="assets/handout-gt3.pdf" target="_blank" rel="noopener"><img src="assets/img/handout-vorschau.jpg" alt="Vorschau des Handouts (eine DIN-A4-Seite)"></a>
+      <div>
+        <h2 id="handout-titel">Handout</h2>
+        <p class="tip">Alles Wichtige zum Vortrag auf einer DIN-A4-Seite: Geschichte, Auto, Regeln, Ausrüstung, Fähigkeiten und Taktik.</p>
+        <div class="actions">
+          <a class="btn" href="assets/handout-gt3.pdf" download="Handout_GT3.pdf">Herunterladen (PDF)</a>
+          <button class="btn ghost" type="button" id="drucken">Drucken</button>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="checker" aria-hidden="true"></div>
     <p><span>Kevin &amp; Felix · Sport Klasse 10</span><span>Quellen: SRO, FIA, Motorsport.com, Autosport</span></p>
   </footer>
+  <script>
+    document.getElementById("drucken").addEventListener("click", function () {
+      var pdf = "assets/handout-gt3.pdf";
+      var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (ios) { window.open(pdf, "_blank"); return; } // iPad/iPhone: PDF öffnen, dann über Teilen > Drucken
+      var f = document.getElementById("druck-frame");
+      if (f) f.remove();
+      f = document.createElement("iframe");
+      f.id = "druck-frame"; f.src = pdf;
+      f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+      f.onload = function () {
+        setTimeout(function () {
+          try { f.contentWindow.focus(); f.contentWindow.print(); }
+          catch (e) { window.open(pdf, "_blank"); }
+        }, 300);
+      };
+      document.body.appendChild(f);
+    });
+  </script>
 </body>
 </html>
